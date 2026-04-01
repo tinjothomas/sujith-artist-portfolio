@@ -33,12 +33,12 @@ export default function ContactPage() {
             <a
               href="mailto:studio@sujithnavam.com"
               className="hover:text-black underline-offset-4 hover:underline">
-              studio@sujithnavam.com
+              sujithvtnavam@gmail.com
             </a>
           </div>
           <div>
             <span className="block font-medium text-gray-900 mb-1">Studio</span>
-            <span>New York, NY</span>
+            <span>Kerala, IN</span>
           </div>
         </div>
       </div>

@@ -73,8 +73,12 @@ export default function DetailClient({ work }: DetailClientProps) {
             )}
             {work.price && (
               <p>
-                <span className="font-medium text-gray-900">Price:</span> $
-                {work.price.toLocaleString()}
+                <span className="font-medium text-gray-900">Price:</span>{" "}
+                {work.price.toLocaleString("en-IN", {
+                  style: "currency",
+                  currency: "INR",
+                  maximumFractionDigits: 0,
+                })}
               </p>
             )}
           </div>
@@ -86,7 +90,7 @@ export default function DetailClient({ work }: DetailClientProps) {
           )}
 
           {work.isSold ? (
-            <div className="w-full sm:w-auto px-8 py-4 bg-gray-100 text-gray-500 text-sm tracking-wide text-center font-medium border border-gray-200 cursor-not-allowed">
+            <div className="w-full sm:w-auto px-8 py-4 bg-red-400 text-white text-base tracking-wide text-center font-bold border border-red-600 cursor-not-allowed">
               Sold
             </div>
           ) : (

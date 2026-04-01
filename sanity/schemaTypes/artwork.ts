@@ -47,7 +47,7 @@ export default defineType({
     }),
     defineField({
       name: 'price',
-      title: 'Price ($)',
+      title: 'Price (₹)',
       type: 'number',
     }),
     defineField({
