@@ -3,7 +3,7 @@ import sgMail from '@sendgrid/mail'
 
 // Assuming SENDGRID_API_KEY and CONTACT_EMAIL are set in .env
 const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY || ''
-const CONTACT_EMAIL = process.env.CONTACT_EMAIL || 'studio@sujithnavam.com'
+const CONTACT_EMAIL = process.env.CONTACT_EMAIL || 'sales@coredes.io'
 
 sgMail.setApiKey(SENDGRID_API_KEY)
 
@@ -43,10 +43,13 @@ export async function POST(req: Request) {
     await sgMail.send(msg)
 
     return NextResponse.json({ success: true })
-  } catch (error) {
+  } catch (error: any) {
     console.error('Error sending email:', error)
+    if (error.response) {
+      console.error('SendGrid Error Details:', error.response.body)
+    }
     return NextResponse.json(
-      { error: 'Failed to send message' },
+      { error: 'Failed to send message', details: error.response?.body || error.message },
       { status: 500 }
     )
   }

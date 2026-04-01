@@ -57,6 +57,13 @@ export default defineType({
       initialValue: false,
     }),
     defineField({
+      name: 'isSold',
+      title: 'Is Sold?',
+      type: 'boolean',
+      description: 'Check this if the artwork has been sold.',
+      initialValue: false,
+    }),
+    defineField({
       name: 'description',
       title: 'Description',
       type: 'array',

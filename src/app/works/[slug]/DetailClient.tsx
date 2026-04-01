@@ -85,11 +85,17 @@ export default function DetailClient({ work }: DetailClientProps) {
             </div>
           )}
 
-          <button
-            onClick={() => setIsModalOpen(true)}
-            className="w-full sm:w-auto px-8 py-4 bg-black text-white text-sm tracking-wide hover:bg-gray-900 transition-colors">
-            Enquire about this piece
-          </button>
+          {work.isSold ? (
+            <div className="w-full sm:w-auto px-8 py-4 bg-gray-100 text-gray-500 text-sm tracking-wide text-center font-medium border border-gray-200 cursor-not-allowed">
+              Sold
+            </div>
+          ) : (
+            <button
+              onClick={() => setIsModalOpen(true)}
+              className="w-full sm:w-auto px-8 py-4 bg-black text-white text-sm tracking-wide hover:bg-gray-900 transition-colors">
+              Enquire about this piece
+            </button>
+          )}
         </motion.div>
       </div>
 

@@ -9,6 +9,7 @@ export const getFeaturedArtworksQuery = groq`
     medium,
     price,
     year,
+    isSold,
     category->{
       title
     }
@@ -24,6 +25,7 @@ export const getAllArtworksQuery = groq`
     medium,
     price,
     year,
+    isSold,
     category->{
       title
     }
@@ -47,6 +49,7 @@ export const getArtworkBySlugQuery = groq`
     dimensions,
     year,
     price,
+    isSold,
     description,
     category->{
       title

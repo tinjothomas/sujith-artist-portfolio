@@ -14,6 +14,7 @@ interface Work {
   medium: string;
   price: number;
   year: string;
+  isSold?: boolean;
   category: { title: string };
 }
 
@@ -84,6 +85,11 @@ export default function WorksClient({ works, categories }: WorksClientProps) {
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     />
+                  )}
+                  {work.isSold && (
+                    <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 text-xs tracking-wider uppercase text-gray-900 border border-gray-100/50">
+                      Sold
+                    </div>
                   )}
                 </div>
                 <h3 className="text-xl font-serif text-gray-900 mb-1">

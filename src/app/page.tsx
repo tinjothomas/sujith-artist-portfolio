@@ -60,6 +60,11 @@ export default async function Home() {
                       sizes="(max-width: 768px) 100vw, 50vw"
                     />
                   )}
+                  {work.isSold && (
+                    <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 text-xs tracking-wider uppercase text-gray-900 border border-gray-100/50">
+                      Sold
+                    </div>
+                  )}
                 </div>
                 <h3 className="text-xl font-serif text-gray-900 mb-1">
                   {work.title}
