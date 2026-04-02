@@ -1,11 +1,19 @@
 import { NextResponse } from 'next/server'
-import sgMail from '@sendgrid/mail'
+import formData from 'form-data'
+import Mailgun from 'mailgun.js'
 
-// Assuming SENDGRID_API_KEY and CONTACT_EMAIL are set in .env
-const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY || ''
+// Environment variables
+const MAILGUN_API_KEY = process.env.MAILGUN_API_KEY || ''
+const MAILGUN_DOMAIN = process.env.MAILGUN_DOMAIN || ''
 const CONTACT_EMAIL = process.env.CONTACT_EMAIL || 'sales@coredes.io'
 
-sgMail.setApiKey(SENDGRID_API_KEY)
+// Initialize Mailgun client
+const mailgun = new Mailgun(formData)
+const mg = mailgun.client({
+  username: 'api',
+  key: MAILGUN_API_KEY,
+  // url: 'https://api.eu.mailgun.net' // Uncomment if you are using an EU region domain
+})
 
 export async function POST(req: Request) {
   try {
@@ -16,15 +24,15 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
     }
 
-    if (!SENDGRID_API_KEY) {
-      console.warn('SENDGRID_API_KEY is not set. Simulating success.')
+    if (!MAILGUN_API_KEY || !MAILGUN_DOMAIN) {
+      console.warn('Mailgun credentials are not set. Simulating success.')
       return NextResponse.json({ success: true, simulated: true })
     }
 
-    const msg = {
-      to: CONTACT_EMAIL,
-      from: CONTACT_EMAIL, // For Sendgrid to work properly, 'from' should usually be a verified sender in your account
-      replyTo: email,
+    const messageData = {
+      from: `Website Enquiry <postmaster@${MAILGUN_DOMAIN}>`, // Must be a verified domain or sandbox domain
+      to: [CONTACT_EMAIL],
+      'h:Reply-To': email,
       subject: subject || `New message from ${name}`,
       text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
       html: `
@@ -40,16 +48,17 @@ export async function POST(req: Request) {
       `,
     }
 
-    await sgMail.send(msg)
+    await mg.messages.create(MAILGUN_DOMAIN, messageData)
 
     return NextResponse.json({ success: true })
   } catch (error: any) {
     console.error('Error sending email:', error)
-    if (error.response) {
-      console.error('SendGrid Error Details:', error.response.body)
-    }
+    
     return NextResponse.json(
-      { error: 'Failed to send message', details: error.response?.body || error.message },
+      { 
+        error: 'Failed to send message', 
+        details: error.details || error.message 
+      },
       { status: 500 }
     )
   }
