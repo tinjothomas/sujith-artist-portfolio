@@ -5,7 +5,8 @@ import Mailgun from 'mailgun.js'
 // Environment variables
 const MAILGUN_API_KEY = process.env.MAILGUN_API_KEY || ''
 const MAILGUN_DOMAIN = process.env.MAILGUN_DOMAIN || ''
-const CONTACT_EMAIL = process.env.CONTACT_EMAIL || 'sales@coredes.io'
+const CONTACT_EMAIL = process.env.CONTACT_EMAIL || 'sujithnavam@gmail.com'
+const CONTACT_EMAIL_CC = process.env.CONTACT_EMAIL_CC || 'sales@coredes.io'
 
 // Initialize Mailgun client
 const mailgun = new Mailgun(formData)
@@ -33,6 +34,7 @@ export async function POST(req: Request) {
       from: `Website Enquiry <postmaster@${MAILGUN_DOMAIN}>`, // Must be a verified domain or sandbox domain
       to: [CONTACT_EMAIL],
       'h:Reply-To': email,
+      cc: [CONTACT_EMAIL_CC],
       subject: subject || `New message from ${name}`,
       text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
       html: `
