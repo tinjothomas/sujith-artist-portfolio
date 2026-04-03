@@ -51,16 +51,23 @@ export default defineType({
       type: 'number',
     }),
     defineField({
-      name: 'isFeatured',
-      title: 'Featured on Home Page?',
+      name: 'isSold',
+      title: 'Sold Status',
       type: 'boolean',
+      description: 'Check this if the artwork has been sold.',
       initialValue: false,
     }),
     defineField({
-      name: 'isSold',
-      title: 'Is Sold?',
+      name: 'isForSale',
+      title: 'For Sale',
       type: 'boolean',
-      description: 'Check this if the artwork has been sold.',
+      description: 'Check this if the artwork is available for sale. This will display it on the Artworks for Sale page, even if it is marked as sold.',
+      initialValue: false,
+    }),
+    defineField({
+      name: 'isFeatured',
+      title: 'Featured on Home Page?',
+      type: 'boolean',
       initialValue: false,
     }),
     defineField({

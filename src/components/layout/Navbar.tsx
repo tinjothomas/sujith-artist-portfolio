@@ -12,6 +12,7 @@ export default function Navbar() {
   const links = [
     { href: "/", label: "Home" },
     { href: "/works", label: "Works" },
+    { href: "/paintings-for-sale", label: "Artworks for Sale" },
     { href: "/about", label: "About" },
     { href: "/contact", label: "Contact" },
   ];

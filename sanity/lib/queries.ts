@@ -32,6 +32,22 @@ export const getAllArtworksQuery = groq`
   }
 `
 
+export const getArtworksForSaleQuery = groq`
+  *[_type == "artwork" && isForSale == true] | order(_createdAt desc) {
+    _id,
+    title,
+    "slug": slug.current,
+    mainImage,
+    medium,
+    price,
+    year,
+    isSold,
+    category->{
+      title
+    }
+  }
+`
+
 export const getCategoriesQuery = groq`
   *[_type == "category"] | order(title asc) {
     _id,
